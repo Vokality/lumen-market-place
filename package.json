@@ -1,0 +1,22 @@
+{
+  "name": "lumen-market-place",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "scripts": {
+    "submit": "bun scripts/submit.ts",
+    "check": "bun scripts/build.ts",
+    "typecheck": "bunx --bun --no-install tsc --noEmit",
+    "test": "bun test",
+    "lint": "bunx --bun --no-install oxlint scripts"
+  },
+  "dependencies": {
+    "tar": "^8.1.7",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "typescript": "~7.0.2",
+    "oxlint": "^1.0.0"
+  }
+}
