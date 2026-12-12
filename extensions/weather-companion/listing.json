@@ -1,0 +1,29 @@
+{
+  "id": "weather-companion",
+  "name": "Weather",
+  "description": "Live forecasts, saved cities and rain alerts",
+  "category": "Utilities",
+  "repository": "Vokality/ragdoll",
+  "version": "0.1.0",
+  "asset": "ragdoll-weather-companion.tar.gz",
+  "sha256": "63a2855d41d968293c7dceb6e4b301160b623ecef53750c94f6d22673f4d07ea",
+  "minLumenVersion": "0.1.12",
+  "releaseNotes": "Check local forecasts and set up rain alerts.",
+  "capabilities": [
+    "tools",
+    "slots"
+  ],
+  "requiredCapabilities": [
+    "storage",
+    "logger",
+    "timers"
+  ],
+  "optionalCapabilities": [
+    "dailyActivity",
+    "lifecycle",
+    "connectivity",
+    "power",
+    "appWindow",
+    "notifications"
+  ]
+}

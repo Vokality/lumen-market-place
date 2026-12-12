@@ -1,0 +1,25 @@
+{
+  "id": "garden",
+  "name": "Virtual garden",
+  "description": "Grow a tiny garden by watering and finishing activities",
+  "category": "Wellbeing",
+  "repository": "Vokality/ragdoll",
+  "version": "0.1.0",
+  "asset": "ragdoll-garden.tar.gz",
+  "sha256": "9d860fb367d884f7e4ce2678f85d8cc6f3e90ee13f90c5de4964151fb1a1c35b",
+  "minLumenVersion": "0.1.12",
+  "releaseNotes": "Grow flowers by watering your garden and finishing everyday activities.",
+  "capabilities": [
+    "tools",
+    "slots"
+  ],
+  "requiredCapabilities": [
+    "storage",
+    "logger",
+    "timers"
+  ],
+  "optionalCapabilities": [
+    "dailyActivity",
+    "lifecycle"
+  ]
+}

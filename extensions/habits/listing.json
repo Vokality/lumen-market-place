@@ -1,0 +1,26 @@
+{
+  "id": "habits",
+  "name": "Habit companion",
+  "description": "Build routines with check-ins, streaks and optional reminders",
+  "category": "Wellbeing",
+  "repository": "Vokality/ragdoll",
+  "version": "0.1.0",
+  "asset": "ragdoll-habits.tar.gz",
+  "sha256": "05409bbaa097827f5014f3e27492431f7eff4e883e923b551f8c743888972105",
+  "minLumenVersion": "0.1.12",
+  "releaseNotes": "Track daily habits, streaks and reminders.",
+  "capabilities": [
+    "tools",
+    "slots"
+  ],
+  "requiredCapabilities": [
+    "storage",
+    "logger",
+    "timers"
+  ],
+  "optionalCapabilities": [
+    "dailyActivity",
+    "lifecycle",
+    "notifications"
+  ]
+}

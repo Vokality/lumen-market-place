@@ -1,0 +1,26 @@
+{
+  "id": "daily-briefing",
+  "name": "Daily briefing",
+  "description": "See your weather, priorities and routines in one place",
+  "category": "Productivity",
+  "repository": "Vokality/ragdoll",
+  "version": "0.1.0",
+  "asset": "ragdoll-daily-briefing.tar.gz",
+  "sha256": "65f43c351dd1695c48357043f13c6f79ae84cb97d46b420fe5bbebfee8851067",
+  "minLumenVersion": "0.1.12",
+  "releaseNotes": "See your weather, tasks and routines together.",
+  "capabilities": [
+    "tools",
+    "slots"
+  ],
+  "requiredCapabilities": [
+    "logger",
+    "timers",
+    "storage"
+  ],
+  "optionalCapabilities": [
+    "dailyActivity",
+    "lifecycle",
+    "notifications"
+  ]
+}

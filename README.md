@@ -40,3 +40,9 @@ To delist, open a PR deleting the extension folder, explain why and ask a mainta
 - Keep `featured.json` limited to reviewed IDs. PR jobs have read access and no signing key. Never run submitted extension code in a publishing job or expose secrets to a fork.
 - Run `bun run typecheck`, `bun run lint`, `bun run test` and `bun run check` before publishing. Local check validates every listing. CI downloads changed releases and rebuilds the full catalog. Use the manual workflow on main to revalidate every release.
 - The signing job checks the repository secret `CATALOG_SIGNING_KEY` (base64 PKCS#8 DER) against `catalog.pub`. Lumen pins the public key. Coordinate key rotation or incompatible changes to `scripts/schema.ts` with a Lumen client release first. Never commit a private key.
+
+## Preinstalled extensions
+
+Lumen includes local copies of the reviewed Vokality releases for Canvas, Daily briefing, Flash Cards, Habit companion, Pomodoro Timer, Tic-Tac-Toe, Virtual garden and Weather. You can disable, remove, reinstall and update them through the library. Character, Notes, Task Manager and Working List are part of the app.
+
+These eight marketplace IDs are reserved for the matching `Vokality/ragdoll` release assets. Their first release is a coordinated migration from the app. Subsequent releases follow the same version, review and digest checks as other listings.
