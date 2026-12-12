@@ -89,7 +89,8 @@ export async function inspect(file: string, version: string) {
 export async function readRelease(
   input: Pick<Listing, "repository" | "version" | "asset">,
 ) {
-  const source = release.parse(input);
+  const { repository, version, asset } = input;
+  const source = release.parse({ repository, version, asset });
   const response = await fetch(downloadUrl(source), {
     signal: AbortSignal.timeout(30000),
   });

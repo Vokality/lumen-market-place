@@ -10,6 +10,9 @@ const reserved = new Set([
   "tasks",
   "working-list",
   "notes",
+  "spotify",
+]);
+const firstParty = new Set([
   "pomodoro",
   "tic-tac-toe",
   "flash-cards",
@@ -18,8 +21,8 @@ const reserved = new Set([
   "habits",
   "garden",
   "daily-briefing",
-  "spotify",
 ]);
+
 async function image(path: string, limit: number) {
   const file = Bun.file(path);
   if (file.size > limit) throw new Error("Oversized PNG: " + path);
@@ -60,6 +63,12 @@ export async function build(
     const listing = listingSchema.parse(
       await Bun.file(path + "listing.json").json(),
     );
+    if (
+      firstParty.has(id) &&
+      (listing.repository !== "Vokality/ragdoll" ||
+        listing.asset !== "ragdoll-" + id + ".tar.gz")
+    )
+      throw new Error("Only Vokality can publish " + id);
     if (listing.id !== id) throw new Error("Folder must match ID: " + id);
     if (!changed || changed.has(id)) {
       console.log("Checking " + id + " " + listing.version);

@@ -1,0 +1,26 @@
+{
+  "id": "flash-cards",
+  "name": "Flash Cards",
+  "description": "Learn with study decks and spaced repetition",
+  "category": "Learning",
+  "repository": "Vokality/ragdoll",
+  "version": "0.1.0",
+  "asset": "ragdoll-flash-cards.tar.gz",
+  "sha256": "296193679adf0091b5bd5b3684317c57c05f16eaf7b70e7569dc00d0be2b9d47",
+  "minLumenVersion": "0.1.12",
+  "releaseNotes": "Practice a topic with interactive flash cards.",
+  "capabilities": [
+    "tools",
+    "slots"
+  ],
+  "requiredCapabilities": [
+    "storage",
+    "logger",
+    "conversationEvents",
+    "timers"
+  ],
+  "optionalCapabilities": [
+    "lifecycle",
+    "dailyActivity"
+  ]
+}

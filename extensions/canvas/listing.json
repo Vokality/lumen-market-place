@@ -1,0 +1,21 @@
+{
+  "id": "canvas",
+  "name": "Canvas",
+  "description": "Draw and edit illustrations and diagrams",
+  "category": "Creativity",
+  "repository": "Vokality/ragdoll",
+  "version": "0.1.0",
+  "asset": "ragdoll-canvas.tar.gz",
+  "sha256": "e3e4fb231769a042af9cc48036751d00b5279492ade043ef26e231838316fa8b",
+  "minLumenVersion": "0.1.12",
+  "releaseNotes": "Watch Lumen draw and edit illustrations in chat.",
+  "capabilities": [
+    "tools",
+    "slots"
+  ],
+  "requiredCapabilities": [
+    "storage",
+    "logger"
+  ],
+  "optionalCapabilities": []
+}
