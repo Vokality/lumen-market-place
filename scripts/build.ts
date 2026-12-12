@@ -1,3 +1,4 @@
+import { reviewChangedListing } from "./review";
 import { readdir, lstat } from "node:fs/promises";
 import { isDeepStrictEqual } from "node:util";
 import { z } from "zod";
@@ -31,7 +32,11 @@ async function image(path: string, limit: number) {
   )
     throw new Error("Invalid PNG or dimensions: " + path);
 }
-export async function build(revision: string, changed?: Set<string>) {
+export async function build(
+  revision: string,
+  changed?: Set<string>,
+  base?: string,
+) {
   const featured = z
     .array(listingSchema.shape.id)
     .parse(await Bun.file("featured.json").json());
@@ -58,6 +63,7 @@ export async function build(revision: string, changed?: Set<string>) {
     if (listing.id !== id) throw new Error("Folder must match ID: " + id);
     if (!changed || changed.has(id)) {
       console.log("Checking " + id + " " + listing.version);
+      if (base) reviewChangedListing(base, path + "listing.json", listing);
       const actual = await readRelease(listing);
       if (!isDeepStrictEqual(listing, { ...listing, ...actual }))
         throw new Error(
@@ -111,7 +117,11 @@ if (import.meta.main) {
         .map((path) => path.split("/")[1] ?? ""),
     );
   }
-  const payload = await build(GITHUB_SHA ?? "0".repeat(40), changed);
+  const payload = await build(
+    GITHUB_SHA ?? "0".repeat(40),
+    changed,
+    changed ? BASE_SHA : undefined,
+  );
   if (RUNNER_TEMP) await Bun.write(RUNNER_TEMP + "/catalog.json", payload);
   console.log("Catalog ready (" + Buffer.byteLength(payload) + " bytes)");
 }
