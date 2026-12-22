@@ -19,7 +19,7 @@ jobs:
           persist-credentials: false
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.4.5
+          bun-version: 1.5.0
       - run: bun install --frozen-lockfile --ignore-scripts
       - run: bun run typecheck && bun run lint && bun run test
       - run: bun run check
@@ -29,7 +29,9 @@ jobs:
         if: github.event_name != 'pull_request'
         with:
           name: validated-catalog
-          path: ${{ runner.temp }}/catalog.json
+          path: |
+            ${{ runner.temp }}/catalog.json
+            ${{ runner.temp }}/catalog-v2.json
           if-no-files-found: error
   publish:
     name: Sign and publish
@@ -48,11 +50,11 @@ jobs:
           path: ${{ runner.temp }}
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.4.5
+          bun-version: 1.5.0
       - run: bun scripts/sign.ts
         env:
           CATALOG_SIGNING_KEY: ${{ secrets.CATALOG_SIGNING_KEY }}
-      - name: Update the signed feed
+      - name: Update the signed feeds
         run: |
           set -eu
           git fetch origin main
@@ -63,8 +65,8 @@ jobs:
           else
             git switch --orphan catalog
           fi
-          cp "$RUNNER_TEMP/signed.json" catalog.json
-          git add catalog.json
+          cp "$RUNNER_TEMP"/signed/*.json .
+          git add catalog.json catalog-v2.json
           if git diff --staged --quiet; then exit 0; fi
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Publish catalog for $GITHUB_SHA"
           git push origin HEAD:refs/heads/catalog

@@ -7,18 +7,14 @@ const key = createPrivateKey({
   type: "pkcs8",
   format: "der",
 });
-const payload = await Bun.file(RUNNER_TEMP + "/catalog.json").text();
-const signature = sign(null, Buffer.from(payload), key);
-if (
-  !verify(
-    null,
-    Buffer.from(payload),
-    await Bun.file("catalog.pub").text(),
-    signature,
-  )
-)
-  throw new Error("Incorrect signing key");
-await Bun.write(
-  RUNNER_TEMP + "/signed.json",
-  JSON.stringify({ payload, signature: signature.toString("base64") }),
-);
+const publicKey = await Bun.file("catalog.pub").text();
+for (const name of ["catalog.json", "catalog-v2.json"]) {
+  const payload = await Bun.file(RUNNER_TEMP + "/" + name).text();
+  const signature = sign(null, Buffer.from(payload), key);
+  if (!verify(null, Buffer.from(payload), publicKey, signature))
+    throw new Error("Incorrect signing key");
+  await Bun.write(
+    RUNNER_TEMP + "/signed/" + name,
+    JSON.stringify({ payload, signature: signature.toString("base64") }),
+  );
+}
