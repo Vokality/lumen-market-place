@@ -4,11 +4,11 @@
   "description": "Draw and edit illustrations and diagrams",
   "category": "Creativity",
   "repository": "Vokality/ragdoll",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "asset": "ragdoll-canvas.tar.gz",
-  "sha256": "e3e4fb231769a042af9cc48036751d00b5279492ade043ef26e231838316fa8b",
+  "sha256": "1aaf579a079a089bfd497a0ccfc8cf2c77c6dcc28bd0e5a9a986fe29f4db71c0",
   "minLumenVersion": "0.1.12",
-  "releaseNotes": "Watch Lumen draw and edit illustrations in chat.",
+  "releaseNotes": "The card shows how many shapes a drawing has, or that it is empty. Your drawing is kept.",
   "capabilities": [
     "tools",
     "slots"
