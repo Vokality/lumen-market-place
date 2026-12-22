@@ -1,9 +1,13 @@
-import { reviewChangedListing } from "./review";
+import {
+  checkMinimumVersion,
+  legacyCatalog,
+  reviewChangedListing,
+} from "./review";
 import { readdir, lstat } from "node:fs/promises";
 import { isDeepStrictEqual } from "node:util";
 import { z } from "zod";
 import { readRelease } from "./archive";
-import { catalogSchema, listingSchema } from "./schema";
+import { catalogSchema, listingSchema, type Catalog } from "./schema";
 
 const reserved = new Set([
   "character",
@@ -70,6 +74,7 @@ export async function build(
     )
       throw new Error("Only Vokality can publish " + id);
     if (listing.id !== id) throw new Error("Folder must match ID: " + id);
+    checkMinimumVersion(listing);
     if (!changed || changed.has(id)) {
       console.log("Checking " + id + " " + listing.version);
       if (base) reviewChangedListing(base, path + "listing.json", listing);
@@ -93,11 +98,9 @@ export async function build(
   for (const id of featured)
     if (!extensions.some((e) => e.id === id))
       throw new Error("Unknown featured extension: " + id);
-  const catalog = catalogSchema.parse({
-    schemaVersion: 1,
-    revision,
-    extensions,
-  });
+  return catalogSchema.parse({ schemaVersion: 2, revision, extensions });
+}
+function serialize(catalog: Catalog) {
   const payload = JSON.stringify(catalog);
   if (Buffer.byteLength(payload) > 2 * 1024 * 1024)
     throw new Error("Catalog exceeds 2 MiB");
@@ -126,11 +129,17 @@ if (import.meta.main) {
         .map((path) => path.split("/")[1] ?? ""),
     );
   }
-  const payload = await build(
+  const catalog = await build(
     GITHUB_SHA ?? "0".repeat(40),
     changed,
     changed ? BASE_SHA : undefined,
   );
-  if (RUNNER_TEMP) await Bun.write(RUNNER_TEMP + "/catalog.json", payload);
-  console.log("Catalog ready (" + Buffer.byteLength(payload) + " bytes)");
+  const feeds = {
+    "catalog.json": serialize(legacyCatalog(catalog)),
+    "catalog-v2.json": serialize(catalog),
+  };
+  for (const [name, payload] of Object.entries(feeds)) {
+    if (RUNNER_TEMP) await Bun.write(RUNNER_TEMP + "/" + name, payload);
+    console.log(name + " ready (" + Buffer.byteLength(payload) + " bytes)");
+  }
 }

@@ -1,6 +1,43 @@
-import { listingSchema, type Listing } from "./schema";
+import { listingSchema, type Catalog, type Listing } from "./schema";
 
 type Release = Pick<Listing, "repository" | "version" | "sha256" | "asset">;
+
+type Capability = Listing["capabilities"][number];
+
+/** Capabilities added after the first catalog, with the Lumen release that
+ * introduced each one. */
+const introducedIn = new Map<Capability, string>([
+  ["views", "0.1.18"],
+  ["references", "0.1.18"],
+]);
+
+export function checkMinimumVersion(
+  listing: Pick<Listing, "capabilities" | "minLumenVersion">,
+) {
+  for (const capability of listing.capabilities) {
+    const introduced = introducedIn.get(capability);
+    if (introduced && Bun.semver.order(listing.minLumenVersion, introduced) < 0)
+      throw new Error(
+        `'${capability}' needs Lumen ${introduced}. Set the minimum Lumen version to ${introduced} or later`,
+      );
+  }
+}
+
+/** Lumen 0.1.17 and earlier reject the whole catalog over one capability they
+ * don't know, so their feed leaves those names out. The minimum version still
+ * stops them from installing the release. */
+export function legacyCatalog(catalog: Catalog): Catalog {
+  return {
+    ...catalog,
+    schemaVersion: 1,
+    extensions: catalog.extensions.flatMap((entry) => {
+      const capabilities = entry.capabilities.filter(
+        (capability) => !introducedIn.has(capability),
+      );
+      return capabilities.length ? [{ ...entry, capabilities }] : [];
+    }),
+  };
+}
 
 export function checkUpgrade(previous: Release, next: Release) {
   if (previous.repository !== next.repository)
