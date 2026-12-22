@@ -4,14 +4,15 @@
   "description": "Learn with study decks and spaced repetition",
   "category": "Learning",
   "repository": "Vokality/ragdoll",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "asset": "ragdoll-flash-cards.tar.gz",
-  "sha256": "296193679adf0091b5bd5b3684317c57c05f16eaf7b70e7569dc00d0be2b9d47",
-  "minLumenVersion": "0.1.12",
-  "releaseNotes": "Practice a topic with interactive flash cards.",
+  "sha256": "1a6ee8ffc175821be196dbf9713a9e5638a0de213554f66fba5cc2c3afa360f2",
+  "minLumenVersion": "0.1.18",
+  "releaseNotes": "Type @ to attach a deck to your message, so Lumen can read its cards. Your decks and review progress are kept.",
   "capabilities": [
     "tools",
-    "slots"
+    "slots",
+    "references"
   ],
   "requiredCapabilities": [
     "storage",
