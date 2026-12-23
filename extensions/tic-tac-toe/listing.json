@@ -4,11 +4,11 @@
   "description": "Play a game of tic-tac-toe with your assistant",
   "category": "Games",
   "repository": "Vokality/ragdoll",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "asset": "ragdoll-tic-tac-toe.tar.gz",
-  "sha256": "47fa1d00d37b1f384ea6252cafe787fe9d819f45bbc883ed1cb8eb6b7e9d89cb",
-  "minLumenVersion": "0.1.12",
-  "releaseNotes": "Take turns playing a quick game with Lumen.",
+  "sha256": "b86521f2b6d8f3413308332c873c0c409896f19d974903f977b9f76bdfebdb5d",
+  "minLumenVersion": "0.1.18",
+  "releaseNotes": "Name a square in chat, such as “top left”, and Lumen plays it for you.",
   "capabilities": [
     "tools",
     "slots"
