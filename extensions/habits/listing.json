@@ -4,11 +4,11 @@
   "description": "Build routines with check-ins, streaks and optional reminders",
   "category": "Wellbeing",
   "repository": "Vokality/ragdoll",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "asset": "ragdoll-habits.tar.gz",
-  "sha256": "7ce4b36ee4a287a3be75e87356c17fb9f6b81527fa25e50d9d198f87704d5dc1",
+  "sha256": "8fb77753d816f1283f72a938f14ff8e13544f705bbcb1dbfc084e19140fc2ce7",
   "minLumenVersion": "0.1.18",
-  "releaseNotes": "Ask Lumen to rename a habit, change its days or remove it. Your habits and streaks are kept.",
+  "releaseNotes": "Set a habit for specific days, such as Monday, Wednesday and Friday. Your habits and streaks are kept.",
   "capabilities": [
     "tools",
     "slots"
