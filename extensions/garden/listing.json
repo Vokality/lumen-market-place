@@ -4,11 +4,11 @@
   "description": "Grow a tiny garden by watering and finishing activities",
   "category": "Wellbeing",
   "repository": "Vokality/ragdoll",
-  "version": "0.1.0",
+  "version": "0.4.1",
   "asset": "ragdoll-garden.tar.gz",
-  "sha256": "9d860fb367d884f7e4ce2678f85d8cc6f3e90ee13f90c5de4964151fb1a1c35b",
+  "sha256": "7368cbc909dd34055fea3c285787233002c3185a12c4b95b94acd1a753d56ab5",
   "minLumenVersion": "0.1.12",
-  "releaseNotes": "Grow flowers by watering your garden and finishing everyday activities.",
+  "releaseNotes": "Stricter validation, read-only tool metadata, and clearer error handling. Your garden is kept.",
   "capabilities": [
     "tools",
     "slots"

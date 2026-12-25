@@ -4,11 +4,11 @@
   "description": "See your weather, priorities and routines in one place",
   "category": "Productivity",
   "repository": "Vokality/ragdoll",
-  "version": "0.1.0",
+  "version": "0.4.1",
   "asset": "ragdoll-daily-briefing.tar.gz",
-  "sha256": "65f43c351dd1695c48357043f13c6f79ae84cb97d46b420fe5bbebfee8851067",
+  "sha256": "c6afebf3ae559ecbd45de3c351866aafd457c822c0607f7fbd74597118fe6f34",
   "minLumenVersion": "0.1.12",
-  "releaseNotes": "See your weather, tasks and routines together.",
+  "releaseNotes": "Stricter validation, read-only tool metadata, and clearer error handling.",
   "capabilities": [
     "tools",
     "slots"

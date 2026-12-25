@@ -4,11 +4,11 @@
   "description": "Draw and edit illustrations and diagrams",
   "category": "Creativity",
   "repository": "Vokality/ragdoll",
-  "version": "0.1.1",
+  "version": "0.4.1",
   "asset": "ragdoll-canvas.tar.gz",
-  "sha256": "1aaf579a079a089bfd497a0ccfc8cf2c77c6dcc28bd0e5a9a986fe29f4db71c0",
+  "sha256": "34a9175b8dcfa94c7a6d00a2be0f81a00651514592c279e347a4a31e15c73df3",
   "minLumenVersion": "0.1.12",
-  "releaseNotes": "The card shows how many shapes a drawing has, or that it is empty. Your drawing is kept.",
+  "releaseNotes": "Stricter validation, read-only tool metadata, and clearer error handling. Your drawing is kept.",
   "capabilities": [
     "tools",
     "slots"
